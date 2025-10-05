@@ -1,0 +1,34 @@
+[
+  {
+    "image": "flowering-images/white rose.jpg",
+    "icon": "fa-solid fa-spa",
+    "category": "Flowering-Rose Plant",
+    "description": "A classic flowering plant with beautiful blooms that symbolize love and beauty."
+  },
+  {
+    "image": "flowering-images/jasmine3.jpg",
+    "icon": "fa-solid fa-sun",
+    "category": "Flowering-Jasmine Plant",
+    "description": "A fragrant flowering plant that spreads a sweet aroma, perfect for indoors and gardens."
+  },
+  {
+    "image": "flowering-images/hibiscus.jpg",
+    "icon": "fa-solid fa-seedling",
+    "category": "Flowering-Hibiscus Plant",
+    "description": "A vibrant flowering plant with large blossoms, adding color and freshness to any space."
+  },
+  {
+    "image": "flowering-images/marigold.jpg",
+    "icon": "fa-solid fa-heart",
+    "category": "flowering-Marigold Plant",
+    "description": "A cheerful flowering plant known for its bright yellow and orange blooms."
+  },
+
+  {
+  "image": "flowering-images/sunflower.jpg",
+  "icon": "fa-solid fa-heart",
+  "category": "flowering-Sunflower Plant",
+  "description": "A tall flowering plant admired for its large, bright yellow blooms that follow the sun."
+}
+
+]

@@ -1,0 +1,58 @@
+[
+    {
+
+    "image": "indoor_images/aleo vera.jpg",
+    "icon": "bi bi-house-heart",
+    "category":"Indoor Plants",
+    "description":"Transform your interiors with aelovera plants, perfect for homes and offices."
+    
+
+    },
+
+     {
+
+    "image": "project_images/red rose plant.jpg",
+    "icon": "bi bi-tree",
+    "category":"Outdoor Plants",
+    "description":"From shade trees to ornamental shrubs, discover plants that bring charm to your garden."
+
+    },
+
+     {
+
+    "image": "project_images/aelovera plant.jpg",
+    "icon": "bi bi-droplet",
+    "category":"Succulents",
+    "description":"Low-maintenance, stylish, and perfect for small spaces — succulents add a modern green touch."
+
+    },
+
+     {
+
+    "image": "project_images/flowering plant.jpg",
+    "icon": "bi bi-flower3",
+    "category":"Flowering Plants",
+    "description":"Brighten up your surroundings with seasonal blooms and fragrant flowers for every occasion."
+
+    },
+
+     {
+
+    "image": "project_images/herbal plants.jpg",
+    "icon": "bi bi-leaf",
+    "category":"Herb Plants",
+    "description":"Fresh herbs like basil, mint, and rosemary to enhance both your cooking and wellness."
+
+    },
+
+     {
+
+    "image": "project_images/fruit images.jpg",
+    "icon": "bi bi-basket",
+    "category":"Fruits Plants",
+    "description":"Grow your own fruits with our selection of seasonal and tropical fruit plants."
+
+    }
+
+
+]

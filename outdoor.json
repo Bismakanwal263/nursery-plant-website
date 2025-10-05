@@ -1,0 +1,26 @@
+[
+  {
+    "image": "project_images/areca palm.jpg",
+    "icon": "fa-solid fa-tree",
+    "category": "Outdoor Plant - Areca Palm",
+    "description": "A popular outdoor plant that thrives in bright light and purifies the air."
+  },
+  {
+    "image": "flowering-images/hibiscus.jpg",
+    "icon": "fa-solid fa-seedling",
+    "category": "Outdoor Plant - Hibiscus",
+    "description": "A flowering plant with vibrant blooms, perfect for adding color to your garden."
+  },
+  {
+    "image": "project_images/money plant.webp",
+    "icon": "fa-solid fa-leaf",
+    "category": "Outdoor Plant - Money Plant",
+    "description": "An easy-to-grow climber that brings greenery and prosperity vibes to any outdoor space."
+  },
+  {
+    "image": "project_images/snake plant.jpg",
+    "icon": "fa-solid fa-sun",
+    "category": "Outdoor Plant - Snake Plant",
+    "description": "A hardy plant that can survive outdoors with minimal care and full sunlight."
+  }
+]

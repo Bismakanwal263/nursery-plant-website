@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Details</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+
+     <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Plants website</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js"></script>
+
+  
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+  body {
+    background-color: #f7f7f7;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .plant-container-fluid {
+    max-width: 1400px;
+    max-height: 1800px;
+    margin: auto;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    overflow: hidden;
+    align-items: center;
+    margin-top: 100px;
+  }
+  .carousel-inner {
+    overflow: hidden; 
+    margin-left: 20px;
+    width: 98%;
+    border-radius: 20px;
+  }
+  .carousel-inner img {
+    max-height: 400px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    cursor: zoom-in;
+   
+
+  }
+  .carousel-inner img.zoomed {
+    transform: scale(1.5);
+    cursor: zoom-out;
+  }
+  .plant-info {
+    padding: 30px;
+  }
+  .plant-info h2 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .plant-info p {
+    line-height: 1.6;
+  }
+  .plant-price {
+    font-size: 26px;
+    font-weight: bold;
+    color: green;
+    margin-top: 10px;
+  }
+  .add-to-cart-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    font-size: 16px;
+  }
+  .add-to-cart-btn:hover {
+    background-color: #218838;
+  }
+  .qty-container {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .qty-container button {
+    background-color: #ddd;
+    border: none;
+    padding: 5px 12px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .qty-container input {
+    width: 60px;
+    text-align: center;
+    border: 1px solid #ccc;
+    margin: 0 8px;
+    border-radius: 4px;
+    padding: 4px;
+  }
+  .stock-status {
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .in-stock { background-color: #28a745; color: white; }
+  .out-stock { background-color: #ffc107; color: black; }
+  .thumbnails {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+ .thumbnails img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  transition: border 0.2s, transform 0.2s;
+}
+
+.thumbnails img.active-thumb {
+  border-color: #28a745;
+}
+
+.thumbnails img:hover {
+  transform: scale(1.1);
+}
+
+  .thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 10px;               
+  margin-top: 10px;
+}
+  .reviews-section {
+    margin-top: 20px;
+  }
+  .bought-by {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .bought-by i {
+    color: #28a745;
+    margin-right: 6px;
+  }
+  .user-reviews {
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+
+
+
+  .carousel-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background-color: rgba(0,0,0,0.5);
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-align: left;
+}
+.carousel-caption h5 {
+  font-size: 18px;
+  margin: 0;
+}
+.carousel-caption p {
+  font-size: 14px;
+  margin: 0;
+}
+
+</style>
+</head>
+<body>
+
+    <body class="index-page scrolled" data-aos-easing="ease-in-out" data-aos-duration="600" data-aos-delay="0">
+
+ <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+  
+        <img src="project_images/Logo (1).png" alt="">
+        
+      
+
+        
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li class="dropdown"><a href="#"><span>Categories</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="flowering.html">Flowering plants</a></li>
+              <li><a href="indoor.html">Indoor plants</a></li>
+              <li><a href="outdoor.html">Outdoor plants</a></li>
+              <li><a href="herbal.html">Herbal plants</a></li>
+              <li><a href="decorative.html">Decorative plants</a></li>
+              <li><a href="fruit.html">Fruits plants</a></li>
+            </ul>
+          </li>
+          <li class="dropdown"><a href="#"><span>Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="faQs.html">FaQs</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" class="button" href="booking.html">Book Now</a>
+    </div>
+  </header>
+
+  <main class="main">
+
+<div class="plant-container-fluid row g-0">
+  <!-- Left: Carousel -->
+  <div class="col-md-6">
+    <div id="plantCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2500">
+      <div class="carousel-inner" id="carousel-images"></div>
+    </div>
+    <div class="thumbnails" id="thumbnails"></div>
+  </div>
+
+  
+  <div class="col-md-6">
+    <div class="plant-info">
+      <span id="plant-stock" class="stock-status in-stock">In Stock</span>
+      <h2 id="plant-name">Plant Name</h2>
+      <p id="plant-category"><strong>Category:</strong> Fresh & Juicy</p>
+      <p id="plant-description">Plant description...</p>
+      <p><strong>Quality:</strong> Premium, organic, fresh</p>
+      <p class="plant-price" id="plant-price">$0.00</p>
+
+      <div class="qty-container">
+        <button id="decrease">-</button>
+        <input type="number" id="qty" value="1" min="1">
+        <button id="increase">+</button>
+      </div>
+
+      <button class="add-to-cart-btn">
+        <i class="bi bi-cart3"></i> Add to Cart
+      </button>
+
+      <!-- Reviews & Bought -->
+      <div class="reviews-section">
+        <div class="bought-by">
+          <i class="bi bi-person-fill"></i>
+          <span id="bought-by">Bought by 0 people</span>
+        </div>
+        <div class="user-reviews">
+          <strong>Reviews:</strong> <span id="user-reviews">No reviews yet</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // herbal
+const plants = {
+  tomato: {
+    name: "Tomato",
+    category: "Fresh & Juicy Fruit",
+    description: "Grow your own tomatoes at home. Perfect for fresh salads and healthy cooking. These tomatoes are rich in vitamins and antioxidants. Easy to grow with minimal care. Different varieties available with unique flavors. Enjoy fresh, organic tomatoes every day. Ideal for indoor or outdoor gardening.",
+    price: "$3.99",
+    stock: "in-stock",
+    images: ["images/tomatp.jpg", "images/tomato2.jpg", "images/tomato3.jpg", "images/tomato4.jpg"],
+    bought: 124,
+    reviews: "★★★★★ Excellent quality, fresh and juicy!"
+  },
+  ginger: {
+    name: "Ginger",
+    category: "Healthy Root Spice",
+    description: "Ginger is perfect for home cultivation. Adds natural flavor and medicinal benefits to your meals. Rich in antioxidants and anti-inflammatory compounds. Easy to grow in pots or garden beds. Ideal for tea, cooking, and fresh juice. Keeps you healthy and boosts immunity. Requires minimal care and thrives in warm conditions.",
+    price: "$2.50",
+    stock: "out-stock",
+    images: ["images/ginger.jpg", "images/genjir3.jpg", "images/ginger2.jpg", "images/genjir4.jpg"],
+    bought: 89,
+    reviews: "★★★★ Good quality, very aromatic."
+  },
+  beetroot: {
+    name: "Beetroot",
+    category: "Nutritious Root Vegetable",
+    description: "Beetroot is perfect for growing at home. Great addition to salads, juices, and cooking. Full of vitamins, minerals, and fiber. Adds vibrant color and rich flavor. Easy to grow with regular watering. Enhances your health and digestion. Suitable for both indoor and outdoor gardens.",
+    price: "$3.00",
+    stock: "in-stock",
+    images: ["images/beet rot.jpg", "images/beetroot2.jpg", "images/beetroot3.jpg", "images/beetroot4.jpg"],
+    bought: 97,
+    reviews: "★★★★★ Very fresh and healthy!"
+  },
+  carrot: {
+    name: "Carrot",
+    category: "Crunchy & Healthy Veggie",
+    description: "Grow fresh carrots at home for a healthy diet. Rich in vitamin A and antioxidants. Adds crunch and flavor to salads and dishes. Easy to grow in pots or garden beds. Can be harvested multiple times. Keeps you healthy and supports vision. Suitable for all seasons.",
+    price: "$2.80",
+    stock: "in-stock",
+    images: ["images/carrot.jpg", "images/carrot2.jpg", "images/carrot3.jpg", "images/carrot4.jpg"],
+    bought: 76,
+    reviews: "★★★★ Sweet and crunchy carrots."
+  },
+  
+  //  fruits
+
+  apple: {
+    name: "Apple",
+    category: "Fresh & Juicy Fruit",
+    description: "Crisp and sweet apples, perfect for snacking, baking, and fresh juices. Rich in vitamins, fiber, and antioxidants. Easy to store and a healthy choice for everyday diet. Available in different varieties with unique flavors.",
+    price: "$4.20",
+    stock: "in-stock",
+    images: ["images/apple.jpg", "images/apple2.jpg", "images/apple3.jpg", "images/apple4.jpg"],
+    bought: 152,
+    reviews: "★★★★★ Crisp, fresh, and very sweet!"
+  },
+  guava: {
+    name: "Guava",
+    category: "Tropical Healthy Fruit",
+    description: "Delicious guavas with a rich aroma and tropical flavor. Packed with vitamin C, fiber, and essential nutrients. Great for juices, salads, or enjoying fresh. Strengthens immunity and supports digestion.",
+    price: "$3.10",
+    stock: "in-stock",
+    images: ["images/guava.jpg", "images/guava2.jpg", "images/guava3.jpg", "images/guava4.jpg"],
+    bought: 98,
+    reviews: "★★★★ Very flavorful and aromatic."
+  },
+  orange: {
+    name: "Orange",
+    category: "Citrus Vitamin C Boost",
+    description: "Juicy oranges full of natural sweetness and tangy flavor. Excellent source of vitamin C and antioxidants. Perfect for juices, salads, and healthy snacking. Boosts energy and strengthens immunity.",
+    price: "$3.50",
+    stock: "out-stock",
+    images: ["images/orange .jpg", "images/orange2.jpg", "images/orange3.jpg", "images/orange4.jpg"],
+    bought: 121,
+    reviews: "★★★★★ Fresh, juicy, and great taste!"
+  },
+  mango: {
+    name: "Mango",
+    category: "King of Fruits",
+    description: "Sweet, aromatic, and juicy mangoes – the king of fruits. Rich in vitamins, minerals, and fiber. Perfect for smoothies, desserts, or enjoying fresh. A tropical delight loved by everyone.",
+    price: "$5.00",
+    stock: "in-stock",
+    images: ["images/mango.jpg", "images/mango2.jpg", "images/mango3.jpg", "images/mango4.jpg"],
+    bought: 175,
+    reviews: "★★★★★ Absolutely delicious and juicy!"
+  },
+
+  // flowering
+
+  hibiscus: {
+    name: "Hibiscus",
+    category: "Beautiful Flowering Plant",
+    description: "Hibiscus is known for its large, colorful blooms. Perfect for home gardens and outdoor spaces. It attracts butterflies and adds a tropical vibe. Easy to grow with sunlight and regular watering.",
+    price: "$6.50",
+    stock: "in-stock",
+    images: ["flowering-images/hibiscus.jpg", "images/hibiscus2.jpg", "images/hibiscus3.jpg", "images/hibiscus4.jpg"],
+    bought: 88,
+    reviews: "★★★★★ Stunning flowers, very bright and healthy!"
+  },
+  marigold: {
+    name: "Marigold",
+    category: "Bright & Cheerful Flower",
+    description: "Marigold plants produce vibrant yellow and orange blooms. Easy to grow and perfect for borders, pots, and gardens. Known for pest-repellent properties and festive decoration use.",
+    price: "$4.20",
+    stock: "in-stock",
+    images: ["flowering-images/marigold.jpg", "images/marigold2.jpg", "images/marigold3.jpg", "images/marigold4.jpg"],
+    bought: 110,
+    reviews: "★★★★ Bright and long-lasting blooms."
+  },
+  orchids: {
+    name: "Orchid",
+    category: "Exotic Indoor Flower",
+    description: "Orchids are elegant flowering plants with exotic beauty. Perfect for indoor decoration and gifts. Requires indirect sunlight and minimal watering. Adds sophistication to any space.",
+    price: "$12.00",
+    stock: "out-stock",
+    images: ["flowering-images/orchids.jpg", "images/orchid2.jpg", "images/orchid3.jpg", "images/orchid4.jpg"],
+    bought: 73,
+    reviews: "★★★★★ Elegant and classy flowers!"
+  },
+  rose: {
+    name: "Rose",
+    category: "Classic Romantic Flower",
+    description: "Roses are timeless symbols of love and beauty. Available in multiple colors with a rich fragrance. Ideal for gardens, bouquets, and decoration. Requires regular care and watering.",
+    price: "$7.00",
+    stock: "in-stock",
+    images: ["flowering-images/rose.jpg", "images/rose2.jpg", "images/rose3.jpg", "images/rose4.jpg"],
+    bought: 190,
+    reviews: "★★★★★ Fragrant and absolutely beautiful!"
+  },
+
+  // decorative
+
+  moneyplant: {
+    name: "Money Plant",
+    category: "Popular Indoor Decorative Plant",
+    description: "Money Plant is known for bringing positive energy and prosperity. Easy to grow in soil or water. Perfect for homes and offices. Requires minimal care and grows well indoors.",
+    price: "$8.00",
+    stock: "in-stock",
+    images: ["images/money.jpg", "images/money2.jpg", "images/money3.jpg", "images/money4.jpg"],
+    bought: 140,
+    reviews: "★★★★★ Healthy plant, adds freshness to the room!"
+  },
+
+  begonia: {
+    name: "Begonia",
+    category: "Colorful Decorative Plant",
+    description: "Begonia is loved for its bright flowers and ornamental leaves. Perfect choice for indoor decoration and balconies. Easy to grow with indirect light. Adds color and charm to your home.",
+    price: "$6.00",
+    stock: "in-stock",
+    images: ["images/begonia.jpg", "images/begonia2.jpg", "images/begonia3.jpg", "images/begonia4.jpg"],
+    bought: 102,
+    reviews: "★★★★ Beautiful foliage and vibrant blooms."
+  },
+  lily: {
+    name: "Lily",
+    category: "Elegant Decorative Plant",
+    description: "Lilies are elegant flowering decorative plants with a refreshing fragrance. Suitable for both indoor and outdoor spaces. Known for their beauty and symbolism of purity.",
+    price: "$10.00",
+    stock: "out-stock",
+    images: ["images/lily.jpg", "images/lily2.jpg", "images/lily3.jpg", "images/lily4.jpg"],
+    bought: 85,
+    reviews: "★★★★★ Fresh and very elegant flowers!"
+  },
+  boston: {
+    name: "Boston Fern",
+    category: "Classic Indoor Decorative Plant",
+    description: "Boston Fern is a lush, green plant ideal for decorating living rooms and offices. It purifies air and adds freshness. Thrives in indirect sunlight with regular misting.",
+    price: "$9.50",
+    stock: "in-stock",
+    images: ["images/boston.jpg", "images/boston2.jpg", "images/boston3.jpg", "images/boston4.jpg"],
+    bought: 120,
+    reviews: "★★★★★ Very fresh and gives a natural vibe!"
+  },
+
+// indoor
+
+  productivity: {
+    name: "Snake Plant",
+    category: "Boost Productivity",
+    description: "Snake Plant is an excellent indoor plant that enhances focus and productivity. Requires very little maintenance and can thrive in low light. Perfect for study rooms, workspaces, and offices. Known for releasing oxygen at night.",
+    price: "$7.80",
+    stock: "in-stock",
+    images: ["images/snakeplant.jpg", "images/snakeplant2.jpg", "images/snakeplant3.jpg", "images/snakeplant4.jpg"],
+    bought: 135,
+    reviews: "★★★★★ Great plant for my office desk, super fresh!"
+  },
+  decore: {
+    name: "Peace Lily",
+    category: "Nature Décor",
+    description: "Peace Lily adds elegance and natural beauty to any indoor space. Its white blooms and lush green leaves make it a perfect décor piece. Thrives in low light and adds calmness to the environment.",
+    price: "$9.20",
+    stock: "in-stock",
+    images: ["images/peacelily.jpg", "images/peacelily2.jpg", "images/peacelily3.jpg", "images/peacelily4.jpg"],
+    bought: 112,
+    reviews: "★★★★ Looks stunning in my living room!"
+  },
+  airpurifying: {
+    name: "Aloe Vera",
+    category: "Air Purifying",
+    description: "Aloe Vera is not just a medicinal plant but also an excellent air purifier. It removes toxins from the air and requires minimal care. Perfect for bedrooms and sunny corners indoors.",
+    price: "$6.50",
+    stock: "out-stock",
+    images: ["images/aelovera.jpg", "images/aelovera2.jpg", "images/aleovera3.jpg", "images/aleovera4.jpg"],
+    bought: 95,
+    reviews: "★★★★★ Fresh plant, cleans the air and very healthy!"
+  },
+  stressrelief: {
+    name: "Lavender",
+    category: "Stress Relief",
+    description: "Lavender is known for its calming fragrance and stress-relieving properties. Ideal for bedrooms, living spaces, and relaxation corners. Helps reduce anxiety and promotes better sleep.",
+    price: "$11.00",
+    stock: "in-stock",
+    images: ["images/lavender.jpg", "images/lavender2.jpg", "images/lavender3.jpg", "images/lavender4.jpg"],
+    bought: 128,
+    reviews: "★★★★★ The fragrance is so relaxing, I sleep better now!"
+  },
+
+// outdoor
+
+  rosebush: {
+    name: "Rose Bush",
+    category: "Classic Outdoor Flower",
+    description: "Rose bushes are timeless outdoor plants with beautiful, fragrant blooms. Perfect for gardens and landscapes. Available in multiple colors and varieties. They thrive with proper sunlight and regular watering.",
+    price: "$12.00",
+    stock: "in-stock",
+    images: ["images/rosebush.jpg", "images/rosebush2.jpg", "images/rosebush3.jpg", "images/rosebush4.jpg"],
+    bought: 160,
+    reviews: "★★★★★ Stunning and fragrant roses, my garden looks amazing!"
+  },
+  lavender: {
+    name: "Lavender",
+    category: "Soothing Outdoor Herb",
+    description: "Lavender is a fragrant outdoor herb loved for its purple flowers. It attracts bees and butterflies while keeping pests away. Ideal for garden borders, patios, and walkways.",
+    price: "$10.00",
+    stock: "in-stock",
+    images: ["images/lavender.jpg", "images/lavender2.jpg", "images/lavender3.jpg", "images/lavender4.jpg"],
+    bought: 120,
+    reviews: "★★★★★ Beautiful fragrance and very easy to grow!"
+  },
+  jasmine: {
+    name: "Jasmine",
+    category: "Fragrant Outdoor Flower",
+    description: "Jasmine plants produce small white flowers with a strong, sweet fragrance. Perfect for outdoor gardens, trellises, and balconies. Known for its relaxing aroma and natural beauty.",
+    price: "$8.50",
+    stock: "out-stock",
+    images: ["images/jasmine.jpg", "images/jesmine2.jpg", "images/jasmine3.jpg", "images/jasmine4.jpg"],
+    bought: 98,
+    reviews: "★★★★ Smells heavenly, but needs regular care."
+  },
+  sunflower: {
+    name: "Sunflower",
+    category: "Bright & Cheerful Outdoor Plant",
+    description: "Sunflowers are tall, vibrant, and cheerful plants. They follow the sun throughout the day, making them a unique garden highlight. Great for outdoor spaces and children’s gardens.",
+    price: "$7.50",
+    stock: "in-stock",
+    images: ["images/sun  flower.jpg", "images/sunflower2.jpg", "images/sunflower3.jpg", "images/sunflower4.jpg"],
+    bought: 142,
+    reviews: "★★★★★ Tall, bright, and a joy to see every morning!"
+  }
+
+};
+
+
+const urlParams = new URLSearchParams(window.location.search);
+const plantKey = urlParams.get('plant');
+
+const plant = plants[plantKey];
+
+if(plant){
+  document.getElementById('plant-name').innerText = plant.name;
+  document.getElementById('plant-category').innerHTML = `<strong>Category:</strong> ${plant.category}`;
+  document.getElementById('plant-description').innerText = plant.description;
+  document.getElementById('plant-price').innerText = "Rs : " +  plant.price;
+  document.getElementById('plant-stock').className = `stock-status ${plant.stock}`;
+  document.getElementById('plant-stock').innerText = plant.stock === 'in-stock' ? 'In Stock' : 'Out of Stock';
+  document.getElementById('bought-by').innerHTML = `<i class="bi bi-person-fill"></i> Bought by ${plant.bought} people`;
+  document.getElementById('user-reviews').innerText = plant.reviews;
+
+  const carousel = document.getElementById('carousel-images');
+  const thumbnailsDiv = document.getElementById('thumbnails');
+
+  plant.images.forEach((img, index)=>{
+    
+    const div = document.createElement('div');
+    div.className = `carousel-item ${index===0?'active':''}`;
+    div.innerHTML = `<img src="${img}" class="d-block w-100" alt="${plant.name}">`;
+    carousel.appendChild(div);
+
+    
+    const thumb = document.createElement('img');
+    thumb.src = img;
+    if(index===0) thumb.classList.add('active-thumb');
+    thumb.addEventListener('click', ()=>{
+      document.querySelectorAll('.thumbnails img').forEach(i=>i.classList.remove('active-thumb'));
+      thumb.classList.add('active-thumb');
+      const carouselObj = bootstrap.Carousel.getInstance(document.getElementById('plantCarousel'));
+      carouselObj.to(index);
+    });
+    thumbnailsDiv.appendChild(thumb);
+  });
+
+  // Zoom effect on main image
+  document.querySelectorAll('.carousel-inner img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      img.classList.toggle('zoomed');
+    });
+  });
+}
+
+const qtyInput = document.getElementById('qty');
+document.getElementById('increase').addEventListener('click', ()=>{ qtyInput.value = parseInt(qtyInput.value)+1; });
+document.getElementById('decrease').addEventListener('click', ()=>{ if(parseInt(qtyInput.value)>1) qtyInput.value=parseInt(qtyInput.value)-1; });
+
+
+
+
+</script>
+
+</main>
+
+
+  <footer id="footer" class="footer position-relative light-background">
+
+  <div class="container footer-top">
+    <div class="row gy-4">
+      
+      <div class="col-lg-4 col-md-6 footer-about">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <span class="sitename">UBFlora</span>
+        </a>
+        <div class="footer-contact pt-3">
+          <p>Green Street, Garden Town</p>
+          <p>Lahore, Pakistan</p>
+          <p class="mt-3"><strong>Phone:</strong> <span>+92 300 1234567</span></p>
+          <p><strong>Email:</strong> <span>support@ubflora.com</span></p>
+        </div>
+        <div class="social-links d-flex mt-4">
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-3 footer-links">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="maintinance.html">Plant Care</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-2 col-md-3 footer-links">
+        <h4>Our Plants</h4>
+        <ul>
+          <li><a href="indoor.html">Indoor Plants</a></li>
+          <li><a href="outdoor.html">Outdoor Plants</a></li>
+          <li><a href="flowering.html">Flowering Plants</a></li>
+          <li><a href="herbal.html">Herbal & Medicinal</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-2 col-md-3 footer-links">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-2 col-md-3 footer-links">
+        <h4>More from UBFlora</h4>
+        <ul>
+          <li><a href="#">Seasonal Offers</a></li>
+          <li><a href="#">Gift Plants</a></li> 
+          <li><a href="#">Eco Pots</a></li>
+          <li><a href="#">Workshops</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container-fluid copyright text-center mt-4" style="background-color: #16a34a;color: white;">
+    <p>© <span>Copyright</span> <strong class="px-1 sitename">UBFlora</strong> <span>All Rights Reserved</span></p>
+    <div class="credits">
+      Designed with ❤️ by UBFlora Team
+    </div>
+  </div>
+
+  </footer>
+
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center active"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

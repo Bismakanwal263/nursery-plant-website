@@ -1,0 +1,26 @@
+[
+  {
+    "image": "indoor_images/airpurifying plant.jpeg",
+    "icon": "fa-solid fa-wind",
+    "category": "Indoor-Air Purifying Plant",
+    "description": "Keeps your indoor air fresh and healthy by filtering out toxins naturally."
+  },
+  {
+    "image": "indoor_images/natural decoration plant.jpeg",
+    "icon": "fa-solid fa-heart",
+    "category": "Indoor-Stress Relief Plant",
+    "description": "Known for its calming presence, perfect for reducing stress and anxiety at home."
+  },
+  {
+    "image": "project_images/herb plants.jpeg",
+    "icon": "fa-solid fa-medkit",
+    "category": "Indoor-Healing Plant",
+    "description": "A natural indoor companion with medicinal benefits and soothing effects."
+  },
+   {
+    "image": "project_images/lucky boombo.jpg",
+    "icon": "fa-solid fa-leaf",
+    "category": "Indoor-Lucky Bamboo",
+    "description": "A beautiful and symbolic indoor plant believed to bring good luck and positivity."
+  }
+]

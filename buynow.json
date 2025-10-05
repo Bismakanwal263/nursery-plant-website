@@ -1,0 +1,45 @@
+[
+    {
+       "image": "indoor_images/airpurifying plant.jpeg",
+       "name":"Peace Lily",
+       "category":"Indoor Plant",
+       "description":"Air Purifying • Easy Care",
+       "qty": "5",
+       "price":"2000"
+    },
+
+     {
+       "image": "project_images/snake plant.jpg",
+       "name":"Snake Plant",
+       "category":"Indoor & Outdoor",
+       "description":"Low Maintenance • Air Purifier",
+       "qty": "6",
+       "price":"1500"
+    },
+
+     {
+       "image": "project_images/money plant.webp",
+       "name":"Money Plant",
+       "category":"Indoor Climber",
+       "description":"Brings Positivity • Easy Care",
+       "qty": "3",
+       "price":"3000"
+    },
+
+     {
+    "image": "indoor_images/airpurifying plant.jpeg",
+    "name": "Areca Palm",
+    "category": "Indoor Plant",
+    "description": "Air Purifying • Stylish Look",
+    "qty": "7",
+    "price":"2500"
+  },
+  {
+    "image": "flowering-images/rose.jpg",
+    "name": "Rose",
+   "category": "Flowering Plant",
+   "description": "Beautiful Fragrance • Elegant Look",
+    "qty": "0",
+    "price":"1200"
+  }
+]
